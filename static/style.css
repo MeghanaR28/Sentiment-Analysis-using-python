@@ -1,0 +1,132 @@
+body {
+    background: linear-gradient(135deg, #3a8ef6, #9b2bc6, #ff4081);
+    background-size: 400% 400%;
+    animation: gradientFlow 12s ease infinite;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Smooth gradient animation */
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.container {
+    background: #f46969;
+    width: 600px;
+    padding: 40px;
+    margin: 100px auto;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+textarea {
+    width: 80%;
+    height: 120px;
+    border-radius: 8px;
+    border: 2px solid #ddd;
+    padding: 10px;
+    font-size: 16px;
+    outline: none;
+    resize: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+textarea:focus {
+    border-color: #3a8ef6;
+    box-shadow: 0 0 10px rgba(58, 142, 246, 0.3);
+}
+
+button {
+    background: #014204;
+    border: none;
+    color: rgb(249, 249, 249);
+    padding: 10px 30px;
+    border-radius: 10px;
+    font-size: 20px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background: #43a047;
+    transform: scale(1.05);
+}
+
+
+
+/* Floating emoji background */
+.emoji-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1; /* behind everything */
+}
+
+.emoji-background span {
+    position: absolute;
+    display: block;
+    font-size: 4rem;
+    animation: float 10s linear infinite;
+    opacity: 0;
+}
+
+/* Random positions and speeds */
+.emoji-background span:nth-child(1) { left: 10%; animation-duration: 12s; }
+.emoji-background span:nth-child(2) { left: 25%; animation-duration: 15s; }
+.emoji-background span:nth-child(3) { left: 40%; animation-duration: 10s; }
+.emoji-background span:nth-child(4) { left: 55%; animation-duration: 14s; }
+.emoji-background span:nth-child(5) { left: 70%; animation-duration: 18s; }
+.emoji-background span:nth-child(6) { left: 85%; animation-duration: 11s; }
+.emoji-background span:nth-child(7) { left: 95%; animation-duration: 20s; }
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+.navbar {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    color: white;
+}
+
+.nav-links a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ffd54f;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+}

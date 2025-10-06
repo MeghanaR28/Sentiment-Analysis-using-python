@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title class="">Sentiment Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/quartz/bootstrap.min.css">
+    <nav class="navbar">
+  <div class="logo">🧠 Sentiment AI</div>
+  <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Logout</a>
+  </div>
+</nav>
+
+    
+</head>
+<body>
+   <div class="emoji-background">
+        <span>😊</span>
+        <span>😞</span>
+        <span>😐</span>
+        <span>💬</span>
+        <span>✨</span>
+        <span>❤️</span>
+        <span>😂</span>
+    </div>
+    <div class="container">
+        <h1>Sentiment Analysis App</h1>
+        <form action="/predict" method="POST">
+            <textarea name="text" id="text" placeholder="Enter text here..." required></textarea><br>
+            <button id="submit" type="submit">🔍 Analyze</button>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <h2>Input:</h2>
+            <p>{{ text }}</p>
+            <h2>Sentiment:</h2>
+            <p>{{ result }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
